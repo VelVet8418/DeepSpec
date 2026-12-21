@@ -1,0 +1,999 @@
+{
+  "archive_sha256": "7575be8cd53354cc381c78c97bae01f14909e018e8dcef7eaa045609b85e5fdf",
+  "versions": {
+    "base": "5f63ce7c6b674ba406e4118a6d352121973b1053",
+    "pr100": "4131d6ded67ca9a8c8826371e0d300210d26a628",
+    "pr101": "aaddcb69b95cb2b653f3efc959ea3c145c626a5a",
+    "both": "44073a26418ffcf105e30c8b851922ba55fc9c08"
+  },
+  "platforms": {
+    "win32": {
+      "python": "3.12.4",
+      "cases": 40,
+      "main_calls": 110,
+      "file_checks": 96,
+      "outcomes": {
+        "JSONDecodeError": 10,
+        "existing": 46,
+        "success": 36,
+        "OSError": 10,
+        "split": 8
+      },
+      "suites": {
+        "base": 1,
+        "pr100": 3,
+        "pr101": 3,
+        "both": 5
+      }
+    },
+    "linux": {
+      "python": "3.10.12",
+      "cases": 40,
+      "main_calls": 110,
+      "file_checks": 96,
+      "outcomes": {
+        "JSONDecodeError": 10,
+        "existing": 46,
+        "success": 36,
+        "OSError": 10,
+        "split": 8
+      },
+      "suites": {
+        "base": 1,
+        "pr100": 3,
+        "pr101": 3,
+        "both": 5
+      }
+    }
+  },
+  "scenarios": {
+    "invalid_1": {
+      "base": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": null,
+          "rows": 1
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        }
+      ],
+      "pr100": [
+        {
+          "step": "within_limit",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 1
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        }
+      ],
+      "pr101": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": null,
+          "rows": 1
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        }
+      ],
+      "both": [
+        {
+          "step": "within_limit",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 1
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        }
+      ]
+    },
+    "invalid_2": {
+      "base": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl"
+          ],
+          "error": null,
+          "rows": 2
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 2
+        }
+      ],
+      "pr100": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": null,
+          "rows": 2
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 2
+        }
+      ],
+      "pr101": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl"
+          ],
+          "error": null,
+          "rows": 2
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 2
+        }
+      ],
+      "both": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": null,
+          "rows": 2
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 2
+        }
+      ]
+    },
+    "invalid_all": {
+      "base": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl",
+            "test4.jsonl",
+            "test5.jsonl",
+            "test6.jsonl"
+          ],
+          "error": null,
+          "rows": 6
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 6
+        }
+      ],
+      "pr100": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl",
+            "test4.jsonl",
+            "test5.jsonl",
+            "test6.jsonl"
+          ],
+          "error": null,
+          "rows": 6
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 6
+        }
+      ],
+      "pr101": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl",
+            "test4.jsonl",
+            "test5.jsonl",
+            "test6.jsonl"
+          ],
+          "error": null,
+          "rows": 6
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 6
+        }
+      ],
+      "both": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "JSONDecodeError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl",
+            "test4.jsonl",
+            "test5.jsonl",
+            "test6.jsonl"
+          ],
+          "error": null,
+          "rows": 6
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 6
+        }
+      ]
+    },
+    "missing_1": {
+      "base": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": null,
+          "rows": 1
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        }
+      ],
+      "pr100": [
+        {
+          "step": "within_limit",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 1
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        }
+      ],
+      "pr101": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": null,
+          "rows": 1
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        }
+      ],
+      "both": [
+        {
+          "step": "within_limit",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 1
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        }
+      ]
+    },
+    "missing_2": {
+      "base": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl"
+          ],
+          "error": null,
+          "rows": 2
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 2
+        }
+      ],
+      "pr100": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": null,
+          "rows": 2
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 2
+        }
+      ],
+      "pr101": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl"
+          ],
+          "error": null,
+          "rows": 2
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 2
+        }
+      ],
+      "both": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": null,
+          "rows": 2
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 2
+        }
+      ]
+    },
+    "missing_all": {
+      "base": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl",
+            "test4.jsonl",
+            "test5.jsonl",
+            "test6.jsonl"
+          ],
+          "error": null,
+          "rows": 6
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 6
+        }
+      ],
+      "pr100": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": 1
+        },
+        {
+          "step": "retry",
+          "requested": [],
+          "error": "existing",
+          "rows": 1
+        },
+        {
+          "step": "alternate",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl",
+            "test4.jsonl",
+            "test5.jsonl",
+            "test6.jsonl"
+          ],
+          "error": null,
+          "rows": 6
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 6
+        }
+      ],
+      "pr101": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl",
+            "test4.jsonl",
+            "test5.jsonl",
+            "test6.jsonl"
+          ],
+          "error": null,
+          "rows": 6
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 6
+        }
+      ],
+      "both": [
+        {
+          "step": "failure",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl"
+          ],
+          "error": "OSError",
+          "rows": null
+        },
+        {
+          "step": "retry",
+          "requested": [
+            "test.jsonl",
+            "test2.jsonl",
+            "test3.jsonl",
+            "test4.jsonl",
+            "test5.jsonl",
+            "test6.jsonl"
+          ],
+          "error": null,
+          "rows": 6
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 6
+        }
+      ]
+    },
+    "nonpositive_0": {
+      "base": [
+        {
+          "step": "valid",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "pr100": [
+        {
+          "step": "valid",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "pr101": [
+        {
+          "step": "valid",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "both": [
+        {
+          "step": "valid",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ]
+    },
+    "invalid_split_0": {
+      "base": [
+        {
+          "step": "invalid_split",
+          "requested": [],
+          "error": "split",
+          "rows": 0
+        },
+        {
+          "step": "corrected",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "pr100": [
+        {
+          "step": "invalid_split",
+          "requested": [],
+          "error": "split",
+          "rows": 0
+        },
+        {
+          "step": "corrected",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "pr101": [
+        {
+          "step": "invalid_split",
+          "requested": [],
+          "error": "split",
+          "rows": null
+        },
+        {
+          "step": "corrected",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        }
+      ],
+      "both": [
+        {
+          "step": "invalid_split",
+          "requested": [],
+          "error": "split",
+          "rows": null
+        },
+        {
+          "step": "corrected",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        }
+      ]
+    },
+    "nonpositive_-1": {
+      "base": [
+        {
+          "step": "valid",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "pr100": [
+        {
+          "step": "valid",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "pr101": [
+        {
+          "step": "valid",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "both": [
+        {
+          "step": "valid",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        },
+        {
+          "step": "repeat",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ]
+    },
+    "invalid_split_-1": {
+      "base": [
+        {
+          "step": "invalid_split",
+          "requested": [],
+          "error": "split",
+          "rows": 0
+        },
+        {
+          "step": "corrected",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "pr100": [
+        {
+          "step": "invalid_split",
+          "requested": [],
+          "error": "split",
+          "rows": 0
+        },
+        {
+          "step": "corrected",
+          "requested": [],
+          "error": "existing",
+          "rows": 0
+        }
+      ],
+      "pr101": [
+        {
+          "step": "invalid_split",
+          "requested": [],
+          "error": "split",
+          "rows": null
+        },
+        {
+          "step": "corrected",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        }
+      ],
+      "both": [
+        {
+          "step": "invalid_split",
+          "requested": [],
+          "error": "split",
+          "rows": null
+        },
+        {
+          "step": "corrected",
+          "requested": [
+            "test.jsonl"
+          ],
+          "error": null,
+          "rows": 0
+        }
+      ]
+    }
+  }
+}
